@@ -131,7 +131,7 @@ abstract class Base implements Repository {
 		}
 
 		if ( $this->get_host() && $this->get_name() ) {
-			return sprintf( 'git@%1$s:%2$s.git', $this->get_host(), $this->get_name() );
+			return \sprintf( 'git@%1$s:%2$s.git', $this->get_host(), $this->get_name() );
 		}
 
 		return null;
@@ -148,7 +148,7 @@ abstract class Base implements Repository {
 		$https_url = $this->project->get_repository_https_url();
 
 		if ( ! $https_url && $this->get_host() && $this->get_name() ) {
-			$https_url = sprintf( 'https://%1$s/%2$s.git', $this->get_host(), $this->get_name() );
+			$https_url = \sprintf( 'https://%1$s/%2$s.git', $this->get_host(), $this->get_name() );
 		}
 
 		if ( ! $https_url ) {

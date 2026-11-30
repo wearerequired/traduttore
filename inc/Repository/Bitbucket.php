@@ -81,7 +81,7 @@ class Bitbucket extends Base {
 			}
 
 			if ( $this->get_host() && $this->get_name() ) {
-				return sprintf( 'hg@%1$s/%2$s', $this->get_host(), $this->get_name() );
+				return \sprintf( 'hg@%1$s/%2$s', $this->get_host(), $this->get_name() );
 			}
 		}
 
@@ -100,7 +100,7 @@ class Bitbucket extends Base {
 			$https_url = $this->project->get_repository_https_url();
 
 			if ( ! $https_url && $this->get_host() && $this->get_name() ) {
-				$https_url = sprintf( 'https://%1$s/%2$s', $this->get_host(), $this->get_name() );
+				$https_url = \sprintf( 'https://%1$s/%2$s', $this->get_host(), $this->get_name() );
 			}
 
 			if ( ! $https_url ) {

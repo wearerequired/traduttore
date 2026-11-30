@@ -198,11 +198,11 @@ class ProjectCommand extends WP_CLI_Command {
 		$success = $runner->run( $cached );
 
 		if ( $success ) {
-			WP_CLI::success( sprintf( 'Updated translations for project (ID: %d)!', $project->get_id() ) );
+			WP_CLI::success( \sprintf( 'Updated translations for project (ID: %d)!', $project->get_id() ) );
 
 			return;
 		}
 
-		WP_CLI::warning( sprintf( 'Could not update translations for project (ID: %d)!', $project->get_id() ) );
+		WP_CLI::warning( \sprintf( 'Could not update translations for project (ID: %d)!', $project->get_id() ) );
 	}
 }

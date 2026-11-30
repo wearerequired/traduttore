@@ -192,7 +192,7 @@ class Updater {
 		exec(
 			escapeshellcmd(
 				trim(
-					sprintf(
+					\sprintf(
 						'%1$s i18n make-pot %2$s %3$s --slug=%4$s %5$s %6$s %7$s',
 						$this->get_wp_bin(),
 						escapeshellarg( $source ),
@@ -238,6 +238,6 @@ class Updater {
 	protected function get_temp_pot_file(): string {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 
-		return wp_tempnam( sprintf( 'traduttore-%s.pot', $this->project->get_slug() ) );
+		return wp_tempnam( \sprintf( 'traduttore-%s.pot', $this->project->get_slug() ) );
 	}
 }

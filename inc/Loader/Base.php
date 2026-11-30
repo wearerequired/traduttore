@@ -42,7 +42,7 @@ abstract class Base implements Loader {
 	 * @return string Git repository path.
 	 */
 	public function get_local_path(): string {
-		return sprintf(
+		return \sprintf(
 			'%1$straduttore-%2$s-%3$s',
 			get_temp_dir(),
 			$this->repository->get_host(),

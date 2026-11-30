@@ -39,7 +39,7 @@ class Mercurial extends Base {
 
 		exec(
 			escapeshellcmd(
-				sprintf(
+				\sprintf(
 					'hg clone %1$s %2$s -q',
 					escapeshellarg( $this->get_clone_url() ),
 					escapeshellarg( $target )

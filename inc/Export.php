@@ -8,6 +8,7 @@
 namespace Required\Traduttore;
 
 use GP;
+use GP_Locale;
 use GP_Locales;
 use GP_Translation_Set;
 
@@ -56,11 +57,19 @@ class Export {
 	/**
 	 * Export constructor.
 	 *
+	 * @throws \InvalidArgumentException If the translation set's locale is unknown.
+	 *
 	 * @param \GP_Translation_Set $translation_set The translation set this export is for.
 	 */
 	public function __construct( GP_Translation_Set $translation_set ) {
 		$this->translation_set = $translation_set;
-		$this->locale          = GP_Locales::by_slug( $translation_set->locale );
+		$locale                = GP_Locales::by_slug( $translation_set->locale );
+
+		if ( ! $locale instanceof GP_Locale ) {
+			throw new \InvalidArgumentException( 'Unknown locale for translation set.' );
+		}
+
+		$this->locale = $locale;
 
 		/**
 		 * GlotPress project.

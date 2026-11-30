@@ -37,7 +37,7 @@ class Git extends Base {
 			return 0 === $status ? $target : null;
 		}
 
-		$cmd = sprintf(
+		$cmd = \sprintf(
 			'git clone --depth 1 %s %s',
 			escapeshellarg( $this->get_clone_url() ),
 			escapeshellarg( $target )
