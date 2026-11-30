@@ -3,7 +3,7 @@
  * Plugin Name: Traduttore
  * Plugin URI:  https://github.com/wearerequired/traduttore/
  * Description: Add WordPress.org-style language pack API to your GlotPress installation for your WordPress projects hosted on GitHub.
- * Version:     3.2.0
+ * Version:     4.0.0
  * Author:      required
  * Author URI:  https://required.com
  * License:     GPL-2.0+
@@ -11,10 +11,11 @@
  * Text Domain: traduttore
  * Domain Path: /languages
  * Update URI:  false
- * Requires PHP: 8.1
+ * Requires at least: 6.9
+ * Requires PHP: 8.3
  * Requires Plugins: glotpress
  *
- * Copyright (c) 2017-2022 required (email: info@required.ch)
+ * Copyright (c) 2017-2026 required (email: info@required.ch)
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License, version 2 or, at
@@ -45,7 +46,7 @@ if ( ! class_exists( __NAMESPACE__ . '\Plugin' ) ) {
 	return;
 }
 
-const VERSION     = '3.2.0';
+const VERSION     = '4.0.0';
 const PLUGIN_FILE = __FILE__;
 
 register_deactivation_hook( __FILE__, [ Plugin::class, 'on_plugin_deactivation' ] );

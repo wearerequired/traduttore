@@ -12,7 +12,7 @@ The goal for Traduttore is to make it as easy as possible to supercharge your Wo
 
 ### WordPress
 
-Traduttore is a WordPress plugin that sits on top of the [GlotPress](https://glotpress.org/) plugin. That means you need to have both WordPress and GlotPress installed.
+Traduttore is a WordPress plugin that sits on top of the [GlotPress](https://glotpress.org/) plugin. That means you need to have both WordPress 6.9 or newer and GlotPress 4.0 or newer installed.
 
 GlotPress is available as a WordPress plugin through the plugin directory. Installing it is as simple as searching for “GlotPress” and installing it. After activating the plugin, GlotPress can be accessed via `https://<home_url>/glotpress/`. There's also a [GlotPress manual](https://glotpress.blog/the-manual/) that you can follow.
 
@@ -20,7 +20,7 @@ To send Slack notifications, Traduttore requires a separate WordPress plugin. [L
 
 ### Server
 
-Traduttore requires at least PHP 7.1.
+Traduttore requires at least PHP 8.3 and GlotPress 4.0.
 
 To download the latest code from your source code repositories, Traduttore requires the respective version control to be installed on the server. Depending on the projects it may be Git, Subversion or Mercurial.
 
