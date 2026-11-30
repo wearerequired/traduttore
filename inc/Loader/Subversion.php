@@ -42,7 +42,7 @@ class Subversion extends Base {
 
 		exec(
 			escapeshellcmd(
-				sprintf(
+				\sprintf(
 					'svn checkout %1$s %2$s -q',
 					escapeshellarg( $this->get_checkout_url() ),
 					escapeshellarg( $target )

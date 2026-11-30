@@ -95,12 +95,12 @@ class Bitbucket extends Base {
 		$project->set_repository_name( $params['repository']['full_name'] );
 		$project->set_repository_url( $href );
 
-		$ssh_url   = sprintf( 'git@bitbucket.org:%s.git', $project->get_repository_name() );
-		$https_url = sprintf( 'https://bitbucket.org/%s.git', $project->get_repository_name() );
+		$ssh_url   = \sprintf( 'git@bitbucket.org:%s.git', $project->get_repository_name() );
+		$https_url = \sprintf( 'https://bitbucket.org/%s.git', $project->get_repository_name() );
 
 		if ( Repository::VCS_TYPE_HG === $project->get_repository_vcs_type() ) {
-			$ssh_url   = sprintf( 'hg@bitbucket.org/%s', $project->get_repository_name() );
-			$https_url = sprintf( 'https://bitbucket.org/%s', $project->get_repository_name() );
+			$ssh_url   = \sprintf( 'hg@bitbucket.org/%s', $project->get_repository_name() );
+			$https_url = \sprintf( 'https://bitbucket.org/%s', $project->get_repository_name() );
 		}
 
 		$project->set_repository_ssh_url( $ssh_url );

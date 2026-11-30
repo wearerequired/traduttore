@@ -102,7 +102,7 @@ class LanguagePackCommand extends WP_CLI_Command {
 				'Locale'       => $locale->wp_locale,
 				'English Name' => $locale->english_name,
 				'Native Name'  => $locale->native_name,
-				'Completed'    => sprintf( '%s%%', $set->percent_translated() ),
+				'Completed'    => \sprintf( '%s%%', $set->percent_translated() ),
 				'Updated'      => $last_updated ? $last_updated->format( DATE_ATOM ) : 'n/a',
 				'Package'      => file_exists( $zip_provider->get_zip_path() ) ? $zip_provider->get_zip_url() : 'n/a',
 			];
@@ -176,7 +176,7 @@ class LanguagePackCommand extends WP_CLI_Command {
 			/** @var \GP_Translation_Set $translation_set */
 			foreach ( $translation_sets as $translation_set ) {
 				if ( 0 === $translation_set->current_count() ) {
-					WP_CLI::log( sprintf( 'No language pack generated for translation set as there are no entries (ID: %d)', $translation_set->id ) );
+					WP_CLI::log( \sprintf( 'No language pack generated for translation set as there are no entries (ID: %d)', $translation_set->id ) );
 
 					continue;
 				}
@@ -191,18 +191,18 @@ class LanguagePackCommand extends WP_CLI_Command {
 				}
 
 				if ( ! $force && $last_modified <= $zip_provider->get_last_build_time() ) {
-					WP_CLI::log( sprintf( 'No language pack generated for translation set as there were no changes (ID: %d)', $translation_set->id ) );
+					WP_CLI::log( \sprintf( 'No language pack generated for translation set as there were no changes (ID: %d)', $translation_set->id ) );
 
 					continue;
 				}
 
 				if ( $zip_provider->generate_zip_file() ) {
-					WP_CLI::log( sprintf( 'Language pack generated for translation set (ID: %d)', $translation_set->id ) );
+					WP_CLI::log( \sprintf( 'Language pack generated for translation set (ID: %d)', $translation_set->id ) );
 
 					continue;
 				}
 
-				WP_CLI::warning( sprintf( 'Error generating Language pack for translation set (ID: %d)', $translation_set->id ) );
+				WP_CLI::warning( \sprintf( 'Error generating Language pack for translation set (ID: %d)', $translation_set->id ) );
 			}
 		}
 
@@ -236,11 +236,11 @@ class LanguagePackCommand extends WP_CLI_Command {
 			function ( $project_id ) {
 				$project = ( new ProjectLocator( $project_id ) )->get_project();
 				if ( ! $project ) {
-					WP_CLI::log( sprintf( 'Project (ID: %d) does not exist.', $project_id ) );
+					WP_CLI::log( \sprintf( 'Project (ID: %d) does not exist.', $project_id ) );
 					return null;
 				}
 				if ( ! $project->is_active() ) {
-					WP_CLI::log( sprintf( 'Project (ID: %d) is inactive.', $project->get_id() ) );
+					WP_CLI::log( \sprintf( 'Project (ID: %d) is inactive.', $project->get_id() ) );
 					return null;
 				}
 				return $project;

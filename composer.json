@@ -50,7 +50,7 @@
     "phpstan/phpstan-phpunit": "^1.4",
     "swissspidy/phpstan-no-private": "^0.2.0",
     "szepeviktor/phpstan-wordpress": "^1.3",
-    "wearerequired/coding-standards": "^6.0",
+    "wearerequired/coding-standards": "^7.0.2",
     "wp-cli/extension-command": "^2.0",
     "wp-cli/rewrite-command": "^2.0",
     "wp-cli/wp-cli-tests": "^4.2.9",

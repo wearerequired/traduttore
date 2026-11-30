@@ -214,7 +214,7 @@ class Plugin {
 							return false;
 						}
 
-						$message = sprintf(
+						$message = \sprintf(
 							'<%1$s|%2$s>: ZIP file updated for *%3$s*. (<%4$s|Download>)',
 							home_url( gp_url_project( $project->get_project() ) ),
 							$project->get_name(),
@@ -269,7 +269,7 @@ class Plugin {
 							return false;
 						}
 
-						$message = sprintf(
+						$message = \sprintf(
 							'<%1$s|%2$s>: *%3$d* new strings were added, *%4$d* were fuzzied, and *%5$d* were obsoleted. There were *%6$d* errors.',
 							home_url( gp_url_project( $project->get_project() ) ),
 							$project->get_name(),

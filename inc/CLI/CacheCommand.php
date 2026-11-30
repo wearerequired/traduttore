@@ -73,11 +73,11 @@ class CacheCommand extends WP_CLI_Command {
 		$runner  = new Runner( $loader, $updater );
 
 		if ( $runner->delete_local_repository() ) {
-			WP_CLI::success( sprintf( 'Removed cached Git repository for project (ID: %d)!', $project->get_id() ) );
+			WP_CLI::success( \sprintf( 'Removed cached Git repository for project (ID: %d)!', $project->get_id() ) );
 
 			return;
 		}
 
-		WP_CLI::error( sprintf( 'Could not remove cached Git repository for project (ID: %d)!', $project->get_id() ) );
+		WP_CLI::error( \sprintf( 'Could not remove cached Git repository for project (ID: %d)!', $project->get_id() ) );
 	}
 }

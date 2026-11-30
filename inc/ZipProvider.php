@@ -67,11 +67,19 @@ class ZipProvider {
 	 *
 	 * @since 2.0.0
 	 *
+	 * @throws \InvalidArgumentException If the translation set's locale is unknown.
+	 *
 	 * @param \GP_Translation_Set $translation_set Translation set to get the ZIP for.
 	 */
 	public function __construct( GP_Translation_Set $translation_set ) {
 		$this->translation_set = $translation_set;
-		$this->locale          = GP_Locales::by_slug( $this->translation_set->locale );
+		$locale                = GP_Locales::by_slug( $translation_set->locale );
+
+		if ( ! $locale instanceof GP_Locale ) {
+			throw new \InvalidArgumentException( 'Unknown locale for translation set.' );
+		}
+
+		$this->locale = $locale;
 
 		/**
 		 * GlotPress project.
@@ -243,7 +251,7 @@ class ZipProvider {
 		$version = $this->project->get_version();
 
 		if ( $version ) {
-			return sprintf(
+			return \sprintf(
 				'%1$s-%2$s-%3$s.zip',
 				$slug,
 				$this->locale->wp_locale,
@@ -251,7 +259,7 @@ class ZipProvider {
 			);
 		}
 
-		return sprintf(
+		return \sprintf(
 			'%1$s-%2$s.zip',
 			$slug,
 			$this->locale->wp_locale
@@ -297,7 +305,7 @@ class ZipProvider {
 		 */
 		$url = apply_filters( 'traduttore.content_url', $url );
 
-		return sprintf(
+		return \sprintf(
 			'%1$s/%2$s',
 			$url,
 			$this->get_zip_filename()
@@ -312,7 +320,7 @@ class ZipProvider {
 	 * @return string ZIP file path.
 	 */
 	public function get_zip_path(): string {
-		return sprintf(
+		return \sprintf(
 			'%1$s/%2$s',
 			static::get_cache_dir(),
 			$this->get_zip_filename()
@@ -327,7 +335,7 @@ class ZipProvider {
 	 * @return string Cache directory path.
 	 */
 	public static function get_cache_dir(): string {
-		$dir = sprintf(
+		$dir = \sprintf(
 			'%1$s/%2$s',
 			WP_CONTENT_DIR,
 			self::CACHE_DIR
