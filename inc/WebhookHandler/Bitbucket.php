@@ -35,7 +35,11 @@ class Bitbucket extends Base {
 			return false;
 		}
 
-		$token = $this->request->get_header( 'x-hub-signature-256' );
+		$token = $this->request->get_header( 'x-hub-signature' );
+
+		if ( ! $token ) {
+			return false;
+		}
 
 		/**
 		 * Request params.
@@ -53,17 +57,13 @@ class Bitbucket extends Base {
 		$project = $locator->get_project();
 		$secret  = $this->get_secret( $project );
 
-		if ( $token ) {
-			if ( ! $secret ) {
-				return false;
-			}
-
-			$payload_signature = 'sha256=' . hash_hmac( 'sha256', $this->request->get_body(), $secret );
-
-			return hash_equals( $token, $payload_signature );
+		if ( ! $secret ) {
+			return false;
 		}
 
-		return true;
+		$payload_signature = 'sha256=' . hash_hmac( 'sha256', $this->request->get_body(), $secret );
+
+		return hash_equals( $token, $payload_signature );
 	}
 
 	/**
