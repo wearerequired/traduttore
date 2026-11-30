@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Added PHP translation file support. [#270]
 
 ### Fixed
+* Use the `X-Hub-Signature` header to verify Bitbucket webhook requests and require a secret, like for GitHub and GitLab.
 * Pass correct parameter for translation set in `traduttore.generate_zip_delay` filter. [#236]
 
 ## [3.2.0] - 2022-01-18

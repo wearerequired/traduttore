@@ -50,13 +50,13 @@ class Bitbucket extends TestCase {
 		$request->set_body( (string) wp_json_encode( [] ) );
 		$signature = 'sha256=' . hash_hmac( 'sha256', $request->get_body(), 'foo' );
 		$request->add_header( 'x-event-key', 'repo:push' );
-		$request->add_header( 'x-hub-signature-256', $signature );
+		$request->add_header( 'x-hub-signature', $signature );
 		$response = rest_get_server()->dispatch( $request );
 
 		$this->assertErrorResponse( 'rest_forbidden', $response, 401 );
 	}
 
-	public function test_missing_signature_is_valid(): void {
+	public function test_missing_signature(): void {
 		$request = new WP_REST_Request( 'POST', '/traduttore/v1/incoming-webhook' );
 		$request->add_header( 'Content-Type', 'application/json' );
 		$request->set_body(
@@ -66,10 +66,10 @@ class Bitbucket extends TestCase {
 					'repository' => [
 						'links'      => [
 							'html' => [
-								'href' => 'https://bitbucket.org/wearerequired/not-traduttore',
+								'href' => 'https://bitbucket.org/wearerequired/traduttore',
 							],
 						],
-						'full_name'  => 'wearerequired/not-traduttore',
+						'full_name'  => 'wearerequired/traduttore',
 						'scm'        => 'git',
 						'is_private' => false,
 					],
@@ -79,7 +79,36 @@ class Bitbucket extends TestCase {
 		$request->add_header( 'x-event-key', 'repo:push' );
 		$response = rest_get_server()->dispatch( $request );
 
-		$this->assertErrorResponse( 404, $response );
+		$this->assertErrorResponse( 'rest_forbidden', $response, 401 );
+	}
+
+	public function test_missing_secret(): void {
+		add_filter( 'traduttore.webhook_secret', '__return_null' );
+
+		$request = new WP_REST_Request( 'POST', '/traduttore/v1/incoming-webhook' );
+		$request->add_header( 'Content-Type', 'application/json' );
+		$request->set_body(
+			(string) wp_json_encode(
+				[
+					'repository' => [
+						'links'      => [
+							'html' => [
+								'href' => 'https://bitbucket.org/wearerequired/traduttore',
+							],
+						],
+						'full_name'  => 'wearerequired/traduttore',
+						'scm'        => 'git',
+						'is_private' => false,
+					],
+				]
+			)
+		);
+		$signature = 'sha256=' . hash_hmac( 'sha256', $request->get_body(), '' );
+		$request->add_header( 'x-event-key', 'repo:push' );
+		$request->add_header( 'x-hub-signature', $signature );
+		$response = rest_get_server()->dispatch( $request );
+
+		$this->assertErrorResponse( 'rest_forbidden', $response, 401 );
 	}
 
 	public function test_invalid_project(): void {
@@ -104,7 +133,7 @@ class Bitbucket extends TestCase {
 		);
 		$signature = 'sha256=' . hash_hmac( 'sha256', $request->get_body(), 'traduttore-test' );
 		$request->add_header( 'x-event-key', 'repo:push' );
-		$request->add_header( 'x-hub-signature-256', $signature );
+		$request->add_header( 'x-hub-signature', $signature );
 		$response = rest_get_server()->dispatch( $request );
 
 		$this->assertErrorResponse( 404, $response );
@@ -132,7 +161,7 @@ class Bitbucket extends TestCase {
 		);
 		$signature = 'sha256=' . hash_hmac( 'sha256', $request->get_body(), 'traduttore-test' );
 		$request->add_header( 'x-event-key', 'repo:push' );
-		$request->add_header( 'x-hub-signature-256', $signature );
+		$request->add_header( 'x-hub-signature', $signature );
 		$response = rest_get_server()->dispatch( $request );
 
 		$this->assertSame( 200, $response->get_status() );
@@ -170,7 +199,7 @@ class Bitbucket extends TestCase {
 		);
 		$signature = 'sha256=' . hash_hmac( 'sha256', $request->get_body(), 'traduttore-test' );
 		$request->add_header( 'x-event-key', 'repo:push' );
-		$request->add_header( 'x-hub-signature-256', $signature );
+		$request->add_header( 'x-hub-signature', $signature );
 		$response = rest_get_server()->dispatch( $request );
 
 		$this->assertSame( 200, $response->get_status() );
