@@ -64,6 +64,19 @@ Filters the URL used to clone a Git repository.
 
 ----
 
+### `traduttore.git_clone_branch`
+
+**Since:** 4.0.0
+
+Filters which Git branch is checked out when the repository is cloned. Incoming webhooks for pushes to other branches are ignored.
+
+**Parameters:**
+
+* `$branch`: Name of the Git branch to clone. Empty string uses the repository's default branch.
+* `$repository`: The current repository.
+
+----
+
 ### `traduttore.git_https_credentials`
 
 **Since:** 3.0.0

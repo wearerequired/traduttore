@@ -9,6 +9,7 @@ namespace Required\Traduttore\WebhookHandler;
 
 use Required\Traduttore\Project;
 use Required\Traduttore\ProjectLocator;
+use Required\Traduttore\RepositoryFactory;
 use Required\Traduttore\WebhookHandler;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -108,7 +109,19 @@ abstract class Base implements WebhookHandler {
 			return $project;
 		}
 
-		$branch = 'refs/heads/' . (string) apply_filters( 'traduttore.git_clone_branch', $default_branch, $project->get_repository_name() );
+		$branch             = $default_branch;
+		$project_repository = ( new RepositoryFactory() )->get_repository( $project );
+
+		if ( $project_repository ) {
+			/** This filter is documented in inc/Loader/Git.php */
+			$custom_branch = (string) apply_filters( 'traduttore.git_clone_branch', '', $project_repository );
+
+			if ( '' !== $custom_branch ) {
+				$branch = $custom_branch;
+			}
+		}
+
+		$branch = 'refs/heads/' . $branch;
 
 		// We only care about the default or custom branch but don't want to send an error still.
 		if ( $branch !== $ref ) {
