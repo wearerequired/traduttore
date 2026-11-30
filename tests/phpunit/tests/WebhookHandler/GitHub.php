@@ -8,6 +8,7 @@ namespace Required\Traduttore\Tests\WebhookHandler;
 use Required\Traduttore\Tests\Utils\TestCase;
 use Required\Traduttore\Project;
 use Required\Traduttore\Repository;
+use WP_REST_Response;
 use WP_REST_Request;
 
 /**
@@ -144,6 +145,36 @@ class GitHub extends TestCase {
 		$this->assertErrorResponse( 'rest_forbidden', $response, 401 );
 	}
 
+	public function test_clone_branch_filter_returning_empty_string_uses_default_branch(): void {
+		add_filter( 'traduttore.git_clone_branch', '__return_empty_string' );
+
+		$response = $this->dispatch_push( 'refs/heads/master', 'master' );
+
+		$this->assertSame( [ 'result' => 'OK' ], $response->get_data() );
+	}
+
+	public function test_clone_branch_filter_receives_repository_and_accepts_custom_branch(): void {
+		add_filter(
+			'traduttore.git_clone_branch',
+			static fn( string $branch, Repository $repository ): string => 'wearerequired/traduttore' === $repository->get_name() ? 'develop' : $branch,
+			10,
+			2
+		);
+		$this->project->set_repository_name( 'wearerequired/traduttore' );
+
+		$response = $this->dispatch_push( 'refs/heads/develop', 'master' );
+
+		$this->assertSame( [ 'result' => 'OK' ], $response->get_data() );
+	}
+
+	public function test_clone_branch_filter_ignores_default_branch_if_custom_branch_is_set(): void {
+		add_filter( 'traduttore.git_clone_branch', static fn(): string => 'develop' );
+
+		$response = $this->dispatch_push( 'refs/heads/master', 'master' );
+
+		$this->assertSame( [ 'result' => 'Not the default or custom branch' ], $response->get_data() );
+	}
+
 	public function test_valid_project(): void {
 		$request = new WP_REST_Request( 'POST', '/traduttore/v1/incoming-webhook' );
 		$request->add_header( 'Content-Type', 'application/json' );
@@ -254,5 +285,30 @@ class GitHub extends TestCase {
 		$this->assertSame( 'git@github.com:wearerequired/traduttore.git', $this->project->get_repository_ssh_url() );
 		$this->assertSame( 'https://github.com/wearerequired/traduttore.git', $this->project->get_repository_https_url() );
 		$this->assertSame( 'public', $this->project->get_repository_visibility() );
+	}
+
+	private function dispatch_push( string $ref, string $default_branch ): WP_REST_Response {
+		$request = new WP_REST_Request( 'POST', '/traduttore/v1/incoming-webhook' );
+		$request->add_header( 'Content-Type', 'application/json' );
+		$request->set_body(
+			(string) wp_json_encode(
+				[
+					'ref'        => $ref,
+					'repository' => [
+						'full_name'      => 'wearerequired/traduttore',
+						'default_branch' => $default_branch,
+						'html_url'       => 'https://github.com/wearerequired/traduttore',
+						'ssh_url'        => 'git@github.com:wearerequired/traduttore.git',
+						'clone_url'      => 'https://github.com/wearerequired/traduttore.git',
+						'private'        => false,
+					],
+				]
+			)
+		);
+		$signature = 'sha256=' . hash_hmac( 'sha256', $request->get_body(), 'traduttore-test' );
+		$request->add_header( 'x-github-event', 'push' );
+		$request->add_header( 'x-hub-signature-256', $signature );
+
+		return rest_get_server()->dispatch( $request );
 	}
 }
