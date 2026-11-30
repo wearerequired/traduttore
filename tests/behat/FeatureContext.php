@@ -82,6 +82,15 @@ final class FeatureContext extends WP_CLI_FeatureContext {
 	}
 
 	/**
+	 * Activates the GlotPress version defined by the `GP_VERSION` environment variable.
+	 *
+	 * @Given /^GlotPress being active$/
+	 */
+	public function given_the_glotpress_plugin_from_environment_being_active(): void {
+		$this->given_the_glotpress_plugin_being_active( (string) ( getenv( 'GP_VERSION' ) ?: 'latest' ) );
+	}
+
+	/**
 	 * @Given /^GlotPress (.*) being active$/
 	 */
 	public function given_the_glotpress_plugin_being_active( string $gp_version ): void {

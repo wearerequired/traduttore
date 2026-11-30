@@ -310,7 +310,7 @@ class Export {
 	/**
 	 * Builds a PHP file for translations.
 	 *
-	 * @since 3.3.0
+	 * @since 4.0.0
 	 *
 	 * @param \Translation_Entry[] $entries The translation entries.
 	 */

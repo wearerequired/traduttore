@@ -32,27 +32,31 @@ jobs:
     strategy:
       matrix:
         os: [ ubuntu-latest ]
-        php: [ '8.1' ]
-        wordpress: [ 'latest' ]
+        php: [ '8.3' ]
+        wordpress: [ '6.9' ]
         glotpress: [ 'latest' ]
         experimental: [ false ]
         include:
           - os: ubuntu-latest
-            php: '8.2'
+            php: '8.4'
             wordpress: 'latest'
             glotpress: 'latest'
             experimental: false
             coverage: true
           - os: ubuntu-latest
-            php: '8.2'
+            php: '8.4'
             wordpress: 'nightly'
             glotpress: 'develop'
             experimental: true
           - os: ubuntu-latest
-            php: '8.3'
+            php: '8.5'
             wordpress: 'nightly'
             glotpress: 'develop'
             experimental: true
+
+    env:
+      WP_VERSION: ${{ matrix.wordpress }}
+      GP_VERSION: ${{ matrix.glotpress }}
 
     steps:
       - name: Check out Git repository

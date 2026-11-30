@@ -230,3 +230,16 @@ Useful when the source and dist path of JavaScript sources does not match and no
 * `$entries`: The translation entries to map.
 * `$project`: The project that is exported.
 
+----
+
+### `traduttore.export_status`
+
+**Since:** 4.0.0
+
+Filters the status of the translation entries to export.
+
+**Parameters:**
+
+* `$export_status`: The status of the entries to export. Default `current`.
+* `$translation_set`: The translation set the language pack is for.
+* `$project`: The project that is exported.

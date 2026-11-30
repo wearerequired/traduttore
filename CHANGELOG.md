@@ -6,13 +6,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
-* Require GlotPress 4.0. [#270]
-* Require at least PHP 8.1. [#270]
+## [4.0.0] - 2026-11-30
+
+### Added
 * Added PHP translation file support. [#270]
+* Add `traduttore.export_status` filter to change the status of the exported translation entries. [#260]
+* Add `traduttore.git_clone_branch` filter to clone a branch other than the default branch. [#275], [#281], [#287]
+
+### Changed
+* **Breaking:** Require at least PHP 8.3. [#270]
+* **Breaking:** Require WordPress 6.9.
+* **Breaking:** Require GlotPress 4.0. [#270]
+* **Breaking:** Bitbucket webhooks now require a secret, like GitHub and GitLab webhooks. Define `TRADUTTORE_BITBUCKET_SYNC_SECRET` and set the same secret in the Bitbucket webhook settings. [#285]
 
 ### Fixed
-* Use the `X-Hub-Signature` header to verify Bitbucket webhook requests and require a secret, like for GitHub and GitLab.
+* Use the `X-Hub-Signature` header to verify Bitbucket webhook requests. [#285]
+* Fix missing strings in PO files with WP-CLI 2.10.0 and later. [#265]
+* Fix check for the default branch on incoming webhooks. [#281]
+* Throw an exception for translation sets with an unknown locale instead of failing with a type error. [#286]
 * Pass correct parameter for translation set in `traduttore.generate_zip_delay` filter. [#236]
 
 ## [3.2.0] - 2022-01-18
@@ -102,7 +113,8 @@ Due to the large number of changes in the release it is recommended to update al
 ### Added
 * Initial release.
 
-[Unreleased]: https://github.com/wearerequired/traduttore/compare/3.2.0...HEAD
+[Unreleased]: https://github.com/wearerequired/traduttore/compare/4.0.0...HEAD
+[4.0.0]: https://github.com/wearerequired/traduttore/compare/3.2.0...4.0.0
 [3.2.0]: https://github.com/wearerequired/traduttore/compare/3.1.0...3.2.0
 [3.1.0]: https://github.com/wearerequired/traduttore/compare/3.0.0...3.1.0
 [3.0.0]: https://github.com/wearerequired/traduttore/compare/2.0.3...3.0.0
@@ -120,3 +132,11 @@ Due to the large number of changes in the release it is recommended to update al
 [#225]: https://github.com/wearerequired/traduttore/issues/225
 [#217]: https://github.com/wearerequired/traduttore/issues/217
 [#236]: https://github.com/wearerequired/traduttore/pull/236
+[#260]: https://github.com/wearerequired/traduttore/pull/260
+[#265]: https://github.com/wearerequired/traduttore/pull/265
+[#270]: https://github.com/wearerequired/traduttore/pull/270
+[#275]: https://github.com/wearerequired/traduttore/pull/275
+[#281]: https://github.com/wearerequired/traduttore/pull/281
+[#285]: https://github.com/wearerequired/traduttore/pull/285
+[#286]: https://github.com/wearerequired/traduttore/pull/286
+[#287]: https://github.com/wearerequired/traduttore/pull/287
