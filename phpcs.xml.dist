@@ -2,7 +2,7 @@
 <ruleset name="Coding Standard for Traduttore">
 	<description>Coding Standard for Traduttore</description>
 
-	<!-- Check for cross-version support for PHP 7.4 and higher. -->
+	<!-- Check for cross-version support for PHP 8.3 and higher. -->
 	<config name="testVersion" value="8.3-" />
 
 	<file>.</file>
